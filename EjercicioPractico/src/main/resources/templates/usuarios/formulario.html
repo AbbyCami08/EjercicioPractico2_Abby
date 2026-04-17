@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body style="background-color: #f8f4f6;">
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container mt-5">
+
+            <div class="card shadow-sm" style="border-radius: 15px;">
+
+                <div class="card-header text-white"
+                     style="background-color:#7b1e3a; border-top-left-radius:15px; border-top-right-radius:15px;">
+                    <h4 class="mb-0"
+                        th:text="${usuario.id == null} ? 'Registrar Usuario' : 'Actualizar Usuario'">
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+
+                        <input type="hidden" th:field="*{id}"/>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre completo</label>
+                            <input type="text" class="form-control"
+                                   th:field="*{nombre}"
+                                   placeholder="Ej: María Pérez"
+                                   required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Correo electrónico</label>
+                            <input type="email" class="form-control"
+                                   th:field="*{email}"
+                                   placeholder="ejemplo@correo.com"
+                                   required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Contraseña</label>
+                            <input type="password" class="form-control"
+                                   th:field="*{password}"
+                                   placeholder="Ingrese una contraseña"/>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Rol del usuario</label>
+                                <select class="form-select" th:field="*{rol.id}">
+                                    <option value="">Seleccionar rol</option>
+                                    <option th:each="r : ${roles}"
+                                            th:value="${r.id}"
+                                            th:text="${r.nombre}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Estado</label>
+                                <select class="form-select" th:field="*{activo}">
+                                    <option value="true">Activo</option>
+                                    <option value="false">Inactivo</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+
+                            <a th:href="@{/usuarios}"
+                               class="btn"
+                               style="background-color:#c9b3bd; color:#4a2c35;">
+                                Cancelar
+                            </a>
+
+                            <button class="btn text-white"
+                                    style="background-color:#7b1e3a;">
+                                Guardar cambios
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>

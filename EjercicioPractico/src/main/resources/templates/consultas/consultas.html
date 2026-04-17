@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container mt-4">
+            <h2>Consultas de Eventos y Usuarios</h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <form th:action="@{/consultas/eventos/nombre}" method="get">
+                        <input type="text" name="nombre" class="form-control mb-2"
+                               placeholder="Buscar evento por nombre"/>
+                        <button class="btn text-white w-100"
+                                style="background-color:#7b1e3a;">
+                            Buscar evento
+                        </button>
+                    </form>
+                </div>
+
+                <div class="col-md-4">
+                    <form th:action="@{/consultas/usuarios/rol}" method="get">
+                        <input type="text" name="rol" class="form-control mb-2"
+                               placeholder="Buscar usuarios por rol"/>
+                        <button class="btn text-white w-100"
+                                style="background-color:#7b1e3a;">
+                            Buscar usuarios
+                        </button>
+                    </form>
+                </div>
+
+                <div class="col-md-4">
+                    <form th:action="@{/consultas/eventos/estado}" method="get">
+                        <input type="hidden" name="activo" value="true"/>
+                        <button class="btn text-white w-100"
+                                style="background-color:#7b1e3a;">
+                            Ver eventos activos
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="mt-4" th:if="${eventos != null}">
+                <h4 style="color:#7b1e3a;">Resultados de Eventos</h4>
+
+                <table class="table table-bordered">
+                    <thead style="background-color:#7b1e3a; color:white;">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="e : ${eventos}">
+                            <td th:text="${e.nombre}"></td>
+                            <td th:text="${e.descripcion}"></td>
+                            <td th:text="${e.fecha}"></td>
+                            <td th:text="${e.activo} ? 'Activo' : 'Inactivo'"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div class="mt-4" th:if="${usuarios != null}">
+                <h4 style="color:#7b1e3a;">Resultados de Usuarios</h4>
+
+                <table class="table table-bordered">
+                    <thead style="background-color:#7b1e3a; color:white;">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="u : ${usuarios}">
+                            <td th:text="${u.nombre}"></td>
+                            <td th:text="${u.email}"></td>
+                            <td th:text="${u.rol.nombre}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>

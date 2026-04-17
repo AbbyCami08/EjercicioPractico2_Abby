@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container mt-4">
+            <h2 th:text="${rol.id == null} ? 'Nuevo Rol del Sistema' : 'Editar Rol del Sistema'"></h2>
+
+            <form th:action="@{/roles/guardar}" th:object="${rol}" method="post">
+
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="mb-3">
+                    <label>Nombre del Rol</label>
+                    <input type="text" class="form-control" th:field="*{nombre}" required/>
+                </div>
+
+                <button class="btn text-white" style="background-color:#6b0f1a;">Guardar</button>
+                <a th:href="@{/roles}" class="btn text-white" style="background-color:#8b1e2d;">Cancelar</a>
+
+            </form>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>

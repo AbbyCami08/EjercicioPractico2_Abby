@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body style="background-color:#f8f4f6;">
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container mt-5 text-center">
+
+            <h1 style="color:#3d0f1f;">
+                Bienvenido al Sistema de Gestión
+            </h1>
+
+            <p class="lead">
+                Administra usuarios, roles y eventos de forma rápida y organizada.
+            </p>
+
+            <div class="row mt-5 justify-content-center">
+
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm h-100" style="border-radius:15px;">
+                        <div class="card-body">
+                            <i class="fas fa-calendar-alt fa-2x mb-3" style="color:#7b1e3a;"></i>
+                            <h5>Eventos</h5>
+                            <p class="small">Consulta y gestiona los eventos disponibles.</p>
+                            <a th:href="@{/eventos}"
+                               class="btn btn-sm text-white"
+                               style="background-color:#7b1e3a;">
+                                Ir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm h-100" style="border-radius:15px;">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-2x mb-3" style="color:#7b1e3a;"></i>
+                            <h5>Usuarios</h5>
+                            <p class="small">Administra las cuentas del sistema.</p>
+                            <a th:href="@{/usuarios}"
+                               class="btn btn-sm text-white"
+                               style="background-color:#7b1e3a;">
+                                Ir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm h-100" style="border-radius:15px;">
+                        <div class="card-body">
+                            <i class="fas fa-id-badge fa-2x mb-3" style="color:#7b1e3a;"></i>
+                            <h5>Roles</h5>
+                            <p class="small">Define permisos y accesos del sistema.</p>
+                            <a th:href="@{/roles}"
+                               class="btn btn-sm text-white"
+                               style="background-color:#7b1e3a;">
+                                Ir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>

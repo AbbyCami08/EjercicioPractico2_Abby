@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"      
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+    <head th:fragment="head">
+        <title>Eventos MalParaÍso</title>
+        <meta charset="UTF-8"/>
+
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+
+        <script th:src="@{/js/configuraciones.js}"></script>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>    
+
+        <meta name="_csrf" th:content="${_csrf.token}"/>
+        <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    </head>
+
+    <body>
+
+        <header th:fragment="header">
+            <nav class="navbar navbar-expand-lg shadow-sm"
+                 style="background: linear-gradient(90deg, #6a1b33, #3d0f1f);">
+
+                <div class="container">
+
+                    <a th:href="@{/}" class="navbar-brand text-white fw-bold">
+                        <i class="fas fa-masks-theater"></i> Eventos MalParaÍso
+                    </a>
+
+                    <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                        <div class="d-flex flex-wrap gap-2 mx-auto">
+
+                            <a class="btn btn-sm text-white"
+                               style="background-color:#7b1e3a;"
+                               th:href="@{/}">
+                                <i class="fas fa-house"></i> Inicio
+                            </a>
+
+                            <a class="btn btn-sm"
+                               style="background-color:#c9b3bd; color:#4a2c35;"
+                               th:href="@{/eventos}"
+                               sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_ORGANIZADOR')">
+                                <i class="fas fa-calendar-alt"></i> Eventos
+                            </a>
+
+                            <a class="btn btn-sm"
+                               style="background-color:#c9b3bd; color:#4a2c35;"
+                               th:href="@{/usuarios}"
+                               sec:authorize="hasRole('ROLE_ADMIN')">
+                                <i class="fas fa-users"></i> Usuarios
+                            </a>
+
+                            <a class="btn btn-sm"
+                               style="background-color:#c9b3bd; color:#4a2c35;"
+                               th:href="@{/roles}"
+                               sec:authorize="hasRole('ROLE_ADMIN')">
+                                <i class="fas fa-id-badge"></i> Roles
+                            </a>
+
+                            <a class="btn btn-sm"
+                               style="background-color:#e7d6dc; color:#4a2c35;"
+                               th:href="@{/consultas}"
+                               sec:authorize="isAuthenticated()">
+                                <i class="fas fa-search"></i> Consultar
+                            </a>
+
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <a class="btn btn-light btn-sm"
+                               th:href="@{/login}"
+                               sec:authorize="!isAuthenticated()">
+                                <i class="fas fa-right-to-bracket"></i> Acceder
+                            </a>
+
+                            <span class="text-white"
+                                  sec:authorize="isAuthenticated()">
+                                <i class="fas fa-user"></i>
+                                <span sec:authentication="name"></span>
+                            </span>
+
+                            <form method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()">
+                                <button class="btn btn-sm"
+                                        style="background-color:#a9445b; color:white;">
+                                    <i class="fas fa-power-off"></i>
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <footer th:fragment="footer"
+                class="text-center text-white mt-5 p-4"
+                style="background-color:#3d0f1f;">
+            <p class="mb-0">
+                Sistema MalParaÍso · Gestión de Eventos © 2026
+            </p>
+        </footer>
+
+        <section th:fragment="mostrarToast">
+            <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080;">
+
+                <div th:if="${error}" class="toast show">
+                    <div class="toast-header text-white"
+                         style="background-color:#a9445b;">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong class="ms-2">Ups...</strong>
+                    </div>
+                    <div class="toast-body">
+                        <p>[[${error}]]</p>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-secondary" data-bs-dismiss="toast">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${todoOk}" class="toast show">
+                    <div class="toast-header text-white"
+                         style="background-color:#7b1e3a;">
+                        <i class="fas fa-circle-check"></i>
+                        <strong class="ms-2">Todo listo</strong>
+                    </div>
+                    <div class="toast-body">
+                        <p>[[${todoOk}]]</p>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-secondary" data-bs-dismiss="toast">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section th:fragment="confirmarEliminar">
+            <div class="modal fade" id="confirmModal" tabindex="-1">
+
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border-radius: 12px;">
+
+                        <form th:action="@{/usuarios/eliminar}" th:object="${usuario}" method="post">
+                            <input type="hidden" name="idUsuario" id="modalId"/>
+
+                            <div class="modal-header text-white"
+                                 style="background-color:#7b1e3a;">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-skull-crossbones"></i> Confirmar acción
+                                </h5>
+                                <button type="button" class="btn-close bg-light"
+                                        data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <div class="modal-body text-center">
+                                <p>
+                                    Esta acción eliminará a 
+                                    <strong id="modalDescripcion"></strong>.
+                                </p>
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+
+                                <button type="submit" class="btn text-white"
+                                        style="background-color:#a9445b;">
+                                    Sí, eliminar
+                                </button>
+
+                                <button type="button" class="btn"
+                                        style="background-color:#c9b3bd; color:#4a2c35;"
+                                        data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </body>
+</html>
